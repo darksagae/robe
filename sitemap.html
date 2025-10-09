@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROBE - Site Map Mind Map</title>
+<style>
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f5f5f5;
+  overflow-x: auto;
+}
+
+.mindmap-container {
+  position: relative;
+  width: 100%;
+  min-width: 1400px;
+  height: 100vh;
+  min-height: 800px;
+}
+
+/* Central Node */
+.central-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #2c3e50;
+  color: white;
+  padding: 25px 40px;
+  border-radius: 20px;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  z-index: 10;
+  min-width: 180px;
+  border: 3px solid #34495e;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.central-node:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.central-node::after {
+  content: ' ▼';
+  font-size: 20px;
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.central-node.expanded::after {
+  transform: rotate(180deg);
+}
+
+/* Main Category Nodes */
+.main-category {
+  position: absolute;
+  padding: 15px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  min-width: 150px;
+  max-width: 200px;
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.main-category.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.main-category:hover {
+  transform: scale(1.1);
+}
+
+.main-category::after {
+  content: ' +';
+  font-size: 18px;
+  margin-left: 5px;
+}
+
+.main-category.expanded::after {
+  content: ' −';
+}
+
+/* Category Colors */
+.category-1 { background-color: #3498db; } /* Boards & Programmer */
+.category-2 { background-color: #e74c3c; } /* Sensors & Module */
+.category-3 { background-color: #2ecc71; } /* Electronic Components */
+.category-4 { background-color: #f39c12; } /* Power Supply */
+.category-5 { background-color: #9b59b6; } /* LED */
+.category-6 { background-color: #1abc9c; } /* Display */
+.category-7 { background-color: #34495e; } /* Camera */
+.category-8 { background-color: #e67e22; } /* Robotics */
+.category-9 { background-color: #27ae60; } /* Tools & Connectors */
+.category-10 { background-color: #8e44ad; } /* MOQ Bulk Deals */
+.category-11 { background-color: #16a085; } /* Special Offers */
+.category-12 { background-color: #d35400; } /* My Account */
+.category-13 { background-color: #2980b9; } /* Shopping Cart */
+.category-14 { background-color: #c0392b; } /* Checkout */
+.category-15 { background-color: #7f8c8d; } /* Search */
+.category-16 { background-color: #95a5a6; } /* Information */
+
+/* Subcategory Nodes */
+.subcategory {
+  position: absolute;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: normal;
+  text-align: center;
+  color: #2c3e50;
+  background-color: #ecf0f1;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  max-width: 120px;
+  line-height: 1.2;
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.subcategory.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.subcategory::after {
+  content: ' +';
+  font-size: 14px;
+  margin-left: 3px;
+}
+
+.subcategory.expanded::after {
+  content: ' −';
+}
+
+/* Sub-subcategory Nodes */
+.sub-subcategory {
+  position: absolute;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: normal;
+  text-align: center;
+  color: #34495e;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  max-width: 90px;
+  line-height: 1.1;
+  z-index: 3;
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+}
+
+.sub-subcategory.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.subcategory:hover {
+  background-color: #bdc3c7;
+  transform: scale(1.05);
+}
+
+.sub-subcategory:hover {
+  background-color: #e9ecef;
+  transform: scale(1.05);
+  border-color: #adb5bd;
+}
+
+/* Connection Lines */
+.connection-line {
+  position: absolute;
+  background-color: #7f8c8d;
+  z-index: 1;
+}
+
+.main-connection {
+  height: 3px;
+  opacity: 0.7;
+}
+
+.sub-connection {
+  height: 2px;
+  opacity: 0.5;
+}
+
+/* Position Main Categories in Circle around center */
+.main-category:nth-child(2) { top: 8%; left: 50%; transform: translateX(-50%); } /* Boards & Programmer */
+.main-category:nth-child(3) { top: 15%; left: 75%; transform: translateX(-50%); } /* Sensors & Module */
+.main-category:nth-child(4) { top: 35%; left: 90%; transform: translateY(-50%); } /* Electronic Components */
+.main-category:nth-child(5) { top: 65%; left: 90%; transform: translateY(-50%); } /* Power Supply */
+.main-category:nth-child(6) { top: 85%; left: 75%; transform: translateX(-50%); } /* LED */
+.main-category:nth-child(7) { top: 92%; left: 50%; transform: translateX(-50%); } /* Display */
+.main-category:nth-child(8) { top: 85%; left: 25%; transform: translateX(-50%); } /* Camera */
+.main-category:nth-child(9) { top: 65%; left: 10%; transform: translateY(-50%); } /* Robotics */
+.main-category:nth-child(10) { top: 35%; left: 10%; transform: translateY(-50%); } /* Tools & Connectors */
+.main-category:nth-child(11) { top: 15%; left: 25%; transform: translateX(-50%); } /* MOQ Bulk Deals */
+.main-category:nth-child(12) { top: 25%; left: 35%; transform: translateX(-50%); } /* Special Offers */
+.main-category:nth-child(13) { top: 25%; left: 65%; transform: translateX(-50%); } /* My Account */
+.main-category:nth-child(14) { top: 45%; left: 80%; transform: translateY(-50%); } /* Shopping Cart */
+.main-category:nth-child(15) { top: 45%; left: 20%; transform: translateY(-50%); } /* Checkout */
+.main-category:nth-child(16) { top: 55%; left: 80%; transform: translateY(-50%); } /* Search */
+.main-category:nth-child(17) { top: 55%; left: 20%; transform: translateY(-50%); } /* Information */
+
+/* Subcategory positioning - positioned around their parent categories */
+.subcategory {
+  font-size: 10px;
+  padding: 6px 8px;
+  max-width: 100px;
+}
+
+/* Hover effects for subcategories */
+.subcategory:hover {
+  background-color: #3498db;
+  color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .mindmap-container {
+    min-width: 1200px;
+  }
+  .central-node {
+    font-size: 20px;
+    padding: 15px 25px;
+  }
+  .main-category {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+}
+
+/* Animation for loading */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.main-category, .subcategory {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Tooltip styling */
+.tooltip {
+  position: absolute;
+  background-color: #2c3e50;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tooltip.show {
+  opacity: 1;
+}
+</style>
+</head>
+<body>
+<div class="mindmap-container">
+  <!-- Central Node -->
+  <div class="central-node">ROBE</div>
+  
+  <!-- Main Categories -->
+  <div class="main-category category-1" data-category="modules">
+    <div>📦 MODULES</div>
+</div> 
+  
+  <div class="main-category category-2" data-category="sensors">
+    <div>🔍 SENSORS</div>
+</div> 
+
+  <div class="main-category category-3" data-category="displays">
+    <div>📺 DISPLAYS</div>
+  </div>
+
+  <div class="main-category category-4" data-category="boards-programmer">
+    <div>🖥️ BOARDS & PROGRAMMER</div>
+  </div>
+  
+  <div class="main-category category-5" data-category="robotics">
+    <div>🤖 ROBOTICS PARTS & ACCESSORIES</div>
+  </div>
+  
+  <div class="main-category category-6" data-category="power-supply">
+    <div>⚡ POWER SUPPLY</div>
+    </div>
+  
+  <div class="main-category category-7" data-category="switches">
+    <div>🔘 SWITCHES</div>
+  </div>
+  
+  <div class="main-category category-8" data-category="cameras">
+    <div>📷 CAMERAS</div>
+                  </div>
+  
+  <div class="main-category category-9" data-category="mechanical-parts">
+    <div>🔧 MECHANICAL PARTS</div>
+</div>
+  
+  <div class="main-category category-10" data-category="ics">
+    <div>🔌 ICS</div>
+                                 	                           		</div>
+  
+  <div class="main-category category-11" data-category="resistors">
+    <div>⚡ RESISTORS</div>
+                                 	                           		</div>
+  
+  <div class="main-category category-12" data-category="capacitors">
+    <div>🔋 CAPACITORS</div>
+                          </div>
+  
+  <div class="main-category category-13" data-category="diodes-transistors">
+    <div>🔺 DIODES & TRANSISTORS</div>
+                                 	                           		</div>
+  
+  <div class="main-category category-14" data-category="buzzer">
+    <div>🔊 BUZZER</div>
+                                 	                           		</div>
+  
+  <div class="main-category category-15" data-category="cables-connectors">
+    <div>🔌 CABLES & CONNECTORS</div>
+                                 	                           		</div>
+  
+  <div class="main-category category-16" data-category="specialty">
+    <div>⭐ SPECIALTY ITEMS</div>
+                          </div>
+
+  <!-- Subcategories for MODULES -->
+  <div class="subcategory" style="top: 8%; left: 35%;">
+    <div>WiFi Modules</div>
+                                 	                           		</div>
+  <div class="subcategory" style="top: 8%; left: 65%;">
+    <div>GSM/GPRS Modules</div>
+                           	</div>
+  <div class="subcategory" style="top: 12%; left: 45%;">
+    <div>LoRa Modules</div>
+                                 	                           		</div>
+  <div class="subcategory" style="top: 12%; left: 55%;">
+    <div>RF Modules</div>
+                           	</div>
+  <div class="subcategory" style="top: 18%; left: 45%;">
+    <div>RFID Modules</div>
+                                 	                           		</div>
+  <div class="subcategory" style="top: 18%; left: 55%;">
+    <div>Bluetooth Modules</div>
+                           	</div>
+
+  <!-- Sub-subcategories for WiFi Modules -->
+  <div class="sub-subcategory" style="top: 6%; left: 25%;">
+    <div>ESP8266</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 6%; left: 30%;">
+    <div>ESP32</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 10%; left: 25%;">
+    <div>ESP-C3</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 10%; left: 30%;">
+    <div>Other WiFi</div>
+                           	</div>
+
+  <!-- Sub-subcategories for GSM/GPRS Modules -->
+  <div class="sub-subcategory" style="top: 6%; left: 70%;">
+    <div>SIM800</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 6%; left: 75%;">
+    <div>SIM808</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 10%; left: 70%;">
+    <div>SIM900</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 10%; left: 75%;">
+    <div>Other GSM</div>
+                           	</div>
+                   	      
+  <!-- Subcategories for SENSORS -->
+  <div class="subcategory" style="top: 20%; left: 70%;">
+    <div>Temperature Sensors</div>
+                          </div>
+  <div class="subcategory" style="top: 20%; left: 80%;">
+    <div>Humidity Sensors</div>
+                                 	                           		</div>
+  <div class="subcategory" style="top: 30%; left: 75%;">
+    <div>Pressure Sensors</div>
+                           	</div>
+  <div class="subcategory" style="top: 30%; left: 85%;">
+    <div>Motion Sensors</div>
+  </div>
+
+  <!-- Sub-subcategories for Temperature Sensors -->
+  <div class="sub-subcategory" style="top: 18%; left: 60%;">
+    <div>DS18B20</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 18%; left: 65%;">
+    <div>DHT22</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 22%; left: 60%;">
+    <div>LM35</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 22%; left: 65%;">
+    <div>Thermistor</div>
+                           	</div>
+
+  <!-- Sub-subcategories for Motion Sensors -->
+  <div class="sub-subcategory" style="top: 18%; left: 75%;">
+    <div>PIR Sensors</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 18%; left: 80%;">
+    <div>Microwave</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 22%; left: 75%;">
+    <div>Ultrasonic</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 22%; left: 80%;">
+    <div>Laser TOF</div>
+                           	</div>
+
+  <!-- Subcategories for DISPLAYS -->
+  <div class="subcategory" style="top: 30%; left: 80%;">
+    <div>Nextion HMI</div>
+                                 	                           		</div>
+  <div class="subcategory" style="top: 40%; left: 80%;">
+    <div>LCD Character</div>
+                           	</div>
+  <div class="subcategory" style="top: 50%; left: 80%;">
+    <div>OLED Displays</div>
+                                 	                           		</div>
+  <div class="subcategory" style="top: 60%; left: 80%;">
+    <div>LED Strips</div>
+                           	</div>
+
+  <!-- Sub-subcategories for Nextion HMI -->
+  <div class="sub-subcategory" style="top: 28%; left: 85%;">
+    <div>2.4" to 10.1"</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 28%; left: 90%;">
+    <div>Touch Screens</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 32%; left: 85%;">
+    <div>HMI Controllers</div>
+                          </div>
+
+  <!-- Sub-subcategories for LCD Character -->
+  <div class="sub-subcategory" style="top: 38%; left: 85%;">
+    <div>16x2</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 38%; left: 90%;">
+    <div>20x4</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 42%; left: 85%;">
+    <div>128x64</div>
+  </div>
+
+  <!-- Sub-subcategories for OLED Displays -->
+  <div class="sub-subcategory" style="top: 48%; left: 85%;">
+    <div>0.96" to 2.42"</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 48%; left: 90%;">
+    <div>Monochrome</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 52%; left: 85%;">
+    <div>Color OLED</div>
+  </div>
+
+  <!-- Sub-subcategories for LED Strips -->
+  <div class="sub-subcategory" style="top: 58%; left: 85%;">
+    <div>3528</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 58%; left: 90%;">
+    <div>5050</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 62%; left: 85%;">
+    <div>5630</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 62%; left: 90%;">
+    <div>WS2812</div>
+                           	</div>
+
+  <!-- Subcategories for BOARDS & PROGRAMMER -->
+  <div class="subcategory" style="top: 60%; left: 80%;">
+    <div>Arduino</div>
+                                 	                           		</div>
+  <div class="subcategory" style="top: 70%; left: 80%;">
+    <div>Raspberry Pi</div>
+                           	</div>
+  <div class="subcategory" style="top: 75%; left: 75%;">
+    <div>Seeed Studio</div>
+  </div>
+
+  <!-- Sub-subcategories for Arduino -->
+  <div class="sub-subcategory" style="top: 58%; left: 85%;">
+    <div>Arduino Boards</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 58%; left: 90%;">
+    <div>Arduino Accessories</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 62%; left: 85%;">
+    <div>Shields</div>
+                          </div>
+  <div class="sub-subcategory" style="top: 62%; left: 90%;">
+    <div>Modules</div>
+  </div>
+
+  <!-- Sub-subcategories for Raspberry Pi -->
+  <div class="sub-subcategory" style="top: 68%; left: 85%;">
+    <div>Pi Boards</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 68%; left: 90%;">
+    <div>Pi Accessories</div>
+                           	</div>
+  <div class="sub-subcategory" style="top: 72%; left: 85%;">
+    <div>Pi Cases</div>
+                                 	                           		</div>
+  <div class="sub-subcategory" style="top: 72%; left: 90%;">
+    <div>Pi Cameras</div>
+                           	</div>
+                   	      
+  <!-- Subcategories for ROBOTICS -->
+  <div class="subcategory" style="top: 80%; left: 70%;">
+    <div>3D Printer Accessories</div>
+                          </div>
+  <div class="subcategory" style="top: 80%; left: 80%;">
+    <div>Cameras</div>
+    </div>
+  <div class="subcategory" style="top: 90%; left: 70%;">
+    <div>Mechanical Parts</div>
+</div>
+  <div class="subcategory" style="top: 90%; left: 80%;">
+    <div>Motors</div>
+</div>
+
+  <!-- Sub-subcategories for 3D Printer Accessories -->
+  <div class="sub-subcategory" style="top: 78%; left: 60%;">
+    <div>Display Controllers</div>
+        </div>
+  <div class="sub-subcategory" style="top: 78%; left: 65%;">
+    <div>Nozzles</div>
+        </div>
+  <div class="sub-subcategory" style="top: 82%; left: 60%;">
+    <div>Extruder Kits</div>
+  </div>
+  <div class="sub-subcategory" style="top: 82%; left: 65%;">
+    <div>Filaments</div>
+      </div>
+       
+  <!-- Sub-subcategories for Cameras -->
+  <div class="sub-subcategory" style="top: 78%; left: 75%;">
+    <div>Arducam Modules</div>
+    </div>
+  <div class="sub-subcategory" style="top: 78%; left: 80%;">
+    <div>IoT Cameras</div>
+</div>
+  <div class="sub-subcategory" style="top: 82%; left: 75%;">
+    <div>Thermal Cameras</div>
+  </div>
+  <div class="sub-subcategory" style="top: 82%; left: 80%;">
+    <div>Smart Vision</div>
+      </div>
+      
+  <!-- Subcategories for POWER SUPPLY -->
+  <div class="subcategory" style="top: 87%; left: 45%;">
+    <div>Adapters</div>
+        </div>
+  <div class="subcategory" style="top: 87%; left: 55%;">
+    <div>SMPS</div>
+        </div>
+  <div class="subcategory" style="top: 95%; left: 45%;">
+    <div>Relays</div>
+  </div>
+  <div class="subcategory" style="top: 95%; left: 60%;">
+    <div>Batteries</div>
+        </div>
+        
+  <!-- Subcategories for SWITCHES -->
+  <div class="subcategory" style="top: 60%; left: 15%;">
+    <div>Tactile Push Switch</div>
+        </div>
+  <div class="subcategory" style="top: 70%; left: 15%;">
+    <div>Rocker Switch</div>
+        </div>
+  <div class="subcategory" style="top: 50%; left: 5%;">
+    <div>Toggle Switch</div>
+          </div>
+  <div class="subcategory" style="top: 60%; left: 5%;">
+    <div>Slide Switch</div>
+         </div>
+      
+  <!-- Subcategories for ICS -->
+  <div class="subcategory" style="top: 20%; left: 15%;">
+    <div>Microcontrollers</div>
+      </div>
+  <div class="subcategory" style="top: 20%; left: 25%;">
+    <div>Operational Amplifiers</div>
+    </div>
+  <div class="subcategory" style="top: 30%; left: 15%;">
+    <div>Voltage Regulators</div>
+  </div>
+  <div class="subcategory" style="top: 30%; left: 25%;">
+    <div>Logic ICs</div>
+        </div>
+    
+  <!-- Subcategories for RESISTORS -->
+  <div class="subcategory" style="top: 20%; left: 60%;">
+    <div>Carbon Film</div>
+        </div>
+  <div class="subcategory" style="top: 20%; left: 70%;">
+    <div>Metal Film</div>
+    </div>
+  <div class="subcategory" style="top: 30%; left: 60%;">
+    <div>SMD Resistors</div>
+  </div>
+  <div class="subcategory" style="top: 30%; left: 70%;">
+    <div>Potentiometers</div>
+ </div>
+
+  <!-- Subcategories for CAPACITORS -->
+  <div class="subcategory" style="top: 2%; left: 45%;">
+    <div>Ceramic Capacitors</div>
+  </div>
+  <div class="subcategory" style="top: 2%; left: 55%;">
+    <div>Electrolytic</div>
+  </div>
+  <div class="subcategory" style="top: 7%; left: 50%;">
+    <div>Tantalum</div>
+</div>
+
+  <!-- SVG Connection Lines - Dynamically Generated -->
+  <svg id="connection-svg" class="connection-lines" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;">
+    <!-- Lines will be dynamically generated by JavaScript -->
+    <line x1="50%" y1="50%" x2="75%" y2="85%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="50%" y2="92%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="25%" y2="85%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="10%" y2="65%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="10%" y2="35%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="25%" y2="15%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="35%" y2="25%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="65%" y2="25%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="80%" y2="45%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="20%" y2="45%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="80%" y2="55%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    <line x1="50%" y1="50%" x2="20%" y2="55%" stroke="#7f8c8d" stroke-width="4" opacity="0.8"/>
+    
+    <!-- Subcategory connection lines for MODULES -->
+    <line x1="50%" y1="8%" x2="35%" y2="8%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="50%" y1="8%" x2="65%" y2="8%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="50%" y1="8%" x2="45%" y2="12%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="50%" y1="8%" x2="55%" y2="12%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="50%" y1="8%" x2="45%" y2="18%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="50%" y1="8%" x2="55%" y2="18%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="75%" y1="15%" x2="70%" y2="20%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="75%" y1="15%" x2="80%" y2="20%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="75%" y1="15%" x2="75%" y2="30%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="75%" y1="15%" x2="85%" y2="30%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="90%" y1="35%" x2="80%" y2="45%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="90%" y1="35%" x2="80%" y2="55%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="90%" y1="35%" x2="90%" y2="50%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="90%" y1="35%" x2="90%" y2="60%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="90%" y1="65%" x2="80%" y2="70%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="90%" y1="65%" x2="80%" y2="80%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="90%" y1="65%" x2="75%" y2="80%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="75%" y1="85%" x2="70%" y2="80%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="75%" y1="85%" x2="80%" y2="80%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="75%" y1="85%" x2="80%" y2="85%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="75%" y1="85%" x2="70%" y2="90%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="25%" y1="85%" x2="20%" y2="80%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="25%" y1="85%" x2="30%" y2="80%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="25%" y1="85%" x2="20%" y2="90%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="25%" y1="85%" x2="30%" y2="90%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="10%" y1="65%" x2="20%" y2="45%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="10%" y1="65%" x2="20%" y2="55%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="10%" y1="65%" x2="10%" y2="50%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="10%" y1="65%" x2="10%" y2="60%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="25%" y1="15%" x2="20%" y2="20%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="25%" y1="15%" x2="30%" y2="20%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="25%" y1="15%" x2="20%" y2="30%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="25%" y1="15%" x2="30%" y2="30%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="35%" y1="25%" x2="30%" y2="20%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="35%" y1="25%" x2="40%" y2="20%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="35%" y1="25%" x2="30%" y2="30%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="35%" y1="25%" x2="40%" y2="30%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="65%" y1="25%" x2="60%" y2="20%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="65%" y1="25%" x2="70%" y2="20%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="65%" y1="25%" x2="60%" y2="30%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="65%" y1="25%" x2="70%" y2="30%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="80%" y1="45%" x2="75%" y2="40%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="80%" y1="45%" x2="85%" y2="40%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="20%" y1="45%" x2="15%" y2="40%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="20%" y1="45%" x2="25%" y2="40%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="80%" y1="55%" x2="75%" y2="60%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="80%" y1="55%" x2="85%" y2="60%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="20%" y1="55%" x2="15%" y2="60%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="20%" y1="55%" x2="25%" y2="60%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <line x1="50%" y1="92%" x2="45%" y2="90%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="50%" y1="92%" x2="55%" y2="90%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="50%" y1="92%" x2="50%" y2="95%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    <line x1="50%" y1="92%" x2="60%" y2="95%" stroke="#95a5a6" stroke-width="3" opacity="0.6"/>
+    
+    <!-- Sub-subcategory connection lines for WiFi Modules -->
+    <line x1="35%" y1="8%" x2="25%" y2="6%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="35%" y1="8%" x2="30%" y2="6%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="35%" y1="8%" x2="25%" y2="10%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="35%" y1="8%" x2="30%" y2="10%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <!-- Sub-subcategory connection lines for GSM/GPRS Modules -->
+    <!-- Sub-subcategory connection lines for Temperature Sensors -->
+    <line x1="70%" y1="20%" x2="60%" y2="18%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="20%" x2="65%" y2="18%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="20%" x2="60%" y2="22%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="20%" x2="65%" y2="22%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <!-- Sub-subcategory connection lines for Motion Sensors -->
+    <line x1="85%" y1="30%" x2="75%" y2="18%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="85%" y1="30%" x2="80%" y2="18%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="85%" y1="30%" x2="75%" y2="22%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="85%" y1="30%" x2="80%" y2="22%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="65%" y1="8%" x2="70%" y2="14%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="65%" y1="8%" x2="75%" y2="14%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="70%" y1="20%" x2="60%" y2="18%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="20%" x2="65%" y2="18%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="20%" x2="60%" y2="22%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="20%" x2="65%" y2="22%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="20%" x2="60%" y2="26%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="20%" x2="65%" y2="26%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="80%" y1="20%" x2="75%" y2="18%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="20%" x2="80%" y2="18%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="20%" x2="75%" y2="22%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="20%" x2="80%" y2="22%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="20%" x2="75%" y2="26%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="20%" x2="80%" y2="26%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="80%" y1="30%" x2="85%" y2="28%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="30%" x2="90%" y2="28%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="30%" x2="85%" y2="32%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="30%" x2="90%" y2="32%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="30%" x2="85%" y2="52%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="30%" x2="90%" y2="52%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="80%" y1="60%" x2="85%" y2="58%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="60%" x2="90%" y2="58%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="60%" x2="85%" y2="62%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="60%" x2="90%" y2="62%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="80%" y1="70%" x2="85%" y2="68%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="70%" x2="90%" y2="68%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="70%" x2="85%" y2="72%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="70%" x2="90%" y2="72%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="70%" y1="80%" x2="60%" y2="78%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="80%" x2="65%" y2="78%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="80%" x2="60%" y2="82%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="70%" y1="80%" x2="65%" y2="82%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="80%" y1="80%" x2="75%" y2="78%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="80%" x2="80%" y2="78%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="80%" x2="75%" y2="82%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="80%" y1="80%" x2="80%" y2="82%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="45%" y1="87%" x2="35%" y2="85%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="45%" y1="87%" x2="40%" y2="85%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="45%" y1="87%" x2="35%" y2="89%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="45%" y1="87%" x2="40%" y2="89%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="55%" y1="87%" x2="50%" y2="85%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="55%" y1="87%" x2="55%" y2="85%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="55%" y1="87%" x2="50%" y2="89%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="55%" y1="87%" x2="55%" y2="89%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="15%" y1="60%" x2="10%" y2="58%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="15%" y1="60%" x2="12%" y2="58%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="15%" y1="60%" x2="10%" y2="62%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="15%" y1="60%" x2="12%" y2="62%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    
+    <line x1="15%" y1="70%" x2="10%" y2="68%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="15%" y1="70%" x2="12%" y2="68%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="15%" y1="70%" x2="10%" y2="72%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+    <line x1="15%" y1="70%" x2="12%" y2="72%" stroke="#bdc3c7" stroke-width="1" opacity="0.4"/>
+  </svg>
+
+  <!-- Tooltip -->
+  <div class="tooltip" id="tooltip"></div>
+</div>
+
+<script>
+// Add click functionality and tooltips
+document.addEventListener('DOMContentLoaded', function() {
+  const tooltip = document.getElementById('tooltip');
+  
+  // Add hover tooltips for all nodes (non-intrusive)
+  document.querySelectorAll('.main-category, .subcategory, .sub-subcategory').forEach(node => {
+    node.addEventListener('mouseenter', function(e) {
+      tooltip.textContent = this.textContent.trim().replace(/[+−▼]/g, '').trim();
+      tooltip.style.left = e.pageX + 10 + 'px';
+      tooltip.style.top = e.pageY - 30 + 'px';
+      tooltip.classList.add('show');
+    });
+    
+    node.addEventListener('mouseleave', function() {
+      tooltip.classList.remove('show');
+    });
+  });
+
+  // Expand/Collapse State Management
+  const expandedNodes = new Set();
+  let isCentralExpanded = false;
+
+  // Dynamic connection lines generator
+  function getElementCenter(element) {
+    const rect = element.getBoundingClientRect();
+    return {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2
+    };
+  }
+
+  function createLine(x1, y1, x2, y2, strokeColor, strokeWidth, opacity) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', x1);
+    line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2);
+    line.setAttribute('y2', y2);
+    line.setAttribute('stroke', strokeColor);
+    line.setAttribute('stroke-width', strokeWidth);
+    line.setAttribute('opacity', opacity);
+    return line;
+  }
+
+  function drawConnections() {
+    const svg = document.getElementById('connection-svg');
+    // Clear existing lines
+    svg.innerHTML = '';
+
+    const centralNode = document.querySelector('.central-node');
+    if (!centralNode) return;
+    
+    const centerPos = getElementCenter(centralNode);
+
+    // Connect center to visible main categories only
+    document.querySelectorAll('.main-category.visible').forEach(category => {
+      const categoryPos = getElementCenter(category);
+      const line = createLine(centerPos.x, centerPos.y, categoryPos.x, categoryPos.y, '#7f8c8d', 4, 0.8);
+      svg.appendChild(line);
+    });
+
+    // Connect main categories to their visible subcategories
+    document.querySelectorAll('.main-category.visible').forEach(mainCategory => {
+      const mainPos = getElementCenter(mainCategory);
+      const mainRect = mainCategory.getBoundingClientRect();
+      
+      // Find visible subcategories that are close to this main category
+      document.querySelectorAll('.subcategory.visible').forEach(subcat => {
+        const subPos = getElementCenter(subcat);
+        const distance = Math.sqrt(Math.pow(subPos.x - mainPos.x, 2) + Math.pow(subPos.y - mainPos.y, 2));
+        
+        // Connect if within reasonable distance
+        if (distance < 400) {
+          const line = createLine(mainPos.x, mainPos.y, subPos.x, subPos.y, '#95a5a6', 3, 0.6);
+          svg.appendChild(line);
+        }
+      });
+    });
+
+    // Connect subcategories to visible sub-subcategories
+    document.querySelectorAll('.subcategory.visible').forEach(subcat => {
+      const subPos = getElementCenter(subcat);
+      
+      document.querySelectorAll('.sub-subcategory.visible').forEach(subsubcat => {
+        const subsubPos = getElementCenter(subsubcat);
+        const distance = Math.sqrt(Math.pow(subsubPos.x - subPos.x, 2) + Math.pow(subsubPos.y - subPos.y, 2));
+        
+        // Connect if within reasonable distance
+        if (distance < 250) {
+          const line = createLine(subPos.x, subPos.y, subsubPos.x, subsubPos.y, '#bdc3c7', 1.5, 0.5);
+          svg.appendChild(line);
+        }
+      });
+    });
+  }
+
+  // Central Node Click Handler
+  const centralNode = document.querySelector('.central-node');
+  centralNode.addEventListener('click', function(e) {
+    e.stopPropagation();
+    isCentralExpanded = !isCentralExpanded;
+    this.classList.toggle('expanded');
+    
+    const mainCategories = document.querySelectorAll('.main-category');
+    if (isCentralExpanded) {
+      // Expand - show all main categories
+      mainCategories.forEach((cat, index) => {
+        setTimeout(() => {
+          cat.classList.add('visible');
+        }, index * 50);
+      });
+    } else {
+      // Collapse - hide all main categories and their children
+      mainCategories.forEach(cat => {
+        cat.classList.remove('visible', 'expanded');
+        expandedNodes.delete(cat);
+      });
+      // Also hide all subcategories and sub-subcategories
+      document.querySelectorAll('.subcategory, .sub-subcategory').forEach(node => {
+        node.classList.remove('visible', 'expanded');
+        expandedNodes.delete(node);
+      });
+    }
+    
+    setTimeout(drawConnections, 300);
+  });
+
+  // Main Category Click Handler
+  document.querySelectorAll('.main-category').forEach(mainCat => {
+    mainCat.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isExpanded = this.classList.contains('expanded');
+      this.classList.toggle('expanded');
+      
+      if (isExpanded) {
+        expandedNodes.delete(this);
+      } else {
+        expandedNodes.add(this);
+      }
+      
+      const mainPos = getElementCenter(this);
+      const subcategories = Array.from(document.querySelectorAll('.subcategory'));
+      
+      // Find nearby subcategories
+      const nearbySubcats = subcategories.filter(subcat => {
+        const subRect = subcat.getBoundingClientRect();
+        const subPos = { x: subRect.left + subRect.width / 2, y: subRect.top + subRect.height / 2 };
+        const distance = Math.sqrt(Math.pow(subPos.x - mainPos.x, 2) + Math.pow(subPos.y - mainPos.y, 2));
+        return distance < 400;
+      });
+      
+      if (!isExpanded) {
+        // Expand - show nearby subcategories
+        nearbySubcats.forEach((subcat, index) => {
+          setTimeout(() => {
+            subcat.classList.add('visible');
+          }, index * 40);
+        });
+      } else {
+        // Collapse - hide subcategories and their children
+        nearbySubcats.forEach(subcat => {
+          subcat.classList.remove('visible', 'expanded');
+          expandedNodes.delete(subcat);
+          
+          // Also hide sub-subcategories
+          const subPos = getElementCenter(subcat);
+          document.querySelectorAll('.sub-subcategory').forEach(subsubcat => {
+            const subsubPos = getElementCenter(subsubcat);
+            const distance = Math.sqrt(Math.pow(subsubPos.x - subPos.x, 2) + Math.pow(subsubPos.y - subPos.y, 2));
+            if (distance < 250) {
+              subsubcat.classList.remove('visible');
+              expandedNodes.delete(subsubcat);
+            }
+          });
+        });
+      }
+      
+      setTimeout(drawConnections, 300);
+    });
+  });
+
+  // Subcategory Click Handler
+  document.querySelectorAll('.subcategory').forEach(subcat => {
+    subcat.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isExpanded = this.classList.contains('expanded');
+      this.classList.toggle('expanded');
+      
+      if (isExpanded) {
+        expandedNodes.delete(this);
+      } else {
+        expandedNodes.add(this);
+      }
+      
+      const subPos = getElementCenter(this);
+      const subsubcategories = Array.from(document.querySelectorAll('.sub-subcategory'));
+      
+      // Find nearby sub-subcategories
+      const nearbySubsubcats = subsubcategories.filter(subsubcat => {
+        const subsubRect = subsubcat.getBoundingClientRect();
+        const subsubPos = { x: subsubRect.left + subsubRect.width / 2, y: subsubRect.top + subsubRect.height / 2 };
+        const distance = Math.sqrt(Math.pow(subsubPos.x - subPos.x, 2) + Math.pow(subsubPos.y - subPos.y, 2));
+        return distance < 250;
+      });
+      
+      if (!isExpanded) {
+        // Expand - show nearby sub-subcategories
+        nearbySubsubcats.forEach((subsubcat, index) => {
+          setTimeout(() => {
+            subsubcat.classList.add('visible');
+          }, index * 30);
+        });
+      } else {
+        // Collapse - hide sub-subcategories
+        nearbySubsubcats.forEach(subsubcat => {
+          subsubcat.classList.remove('visible');
+          expandedNodes.delete(subsubcat);
+        });
+      }
+      
+      setTimeout(drawConnections, 300);
+    });
+  });
+
+  // Draw connections on load (initially empty)
+  window.addEventListener('load', () => {
+    setTimeout(drawConnections, 200);
+  });
+
+  // Redraw connections on window resize
+  window.addEventListener('resize', () => {
+    setTimeout(drawConnections, 100);
+  });
+});
+</script>
+</body>
+</html>
